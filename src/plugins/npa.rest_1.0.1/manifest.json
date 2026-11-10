@@ -1,0 +1,45 @@
+{
+  "id": "npa.rest",
+  "name": "REST client provider",
+  "version": "1.0.1",
+  "plugin": "plugin.js",
+  "requires": [
+    {
+      "type": "plugin",
+      "id": "npa.core",
+      "version": "1.0.0"
+    },
+    {
+      "type": "plugin",
+      "id": "npa.logging",
+      "version": "1.0.0"
+    },
+    {
+      "type": "plugin",
+      "id": "npa.telemetry",
+      "version": "1.0.0"
+    }
+  ],
+  "extends": [
+    {
+      "point": "npa.log.provider",
+      "id": "npa.rest.logger",
+      "dir": "npa.rest"
+    },
+    {
+      "point": "npa.telemetry.dimension.provider",
+      "id": "npa.rest.stat.provider",
+      "name": "rest.calls",
+      "displayLabel": "External REST calls",
+      "description": "Total number of external REST calls",
+      "type": "int",
+      "unit": "",
+      "maxPoints": 60
+    }
+  ],
+  "provides": [],
+  "npmDependencies": {
+    "axios": "^1.3.4",
+    "moment": "^2.29.4"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "npa.runtime.props",
+  "name": "Runtime properties support plugin",
+  "version": "1.0.1",
+  "plugin": "plugin.js",
+  "requires": [
+    {
+      "type": "plugin",
+      "id": "npa.logging",
+      "version": "1.0.0"
+    },
+    {
+      "type": "plugin",
+      "id": "npa.core",
+      "version": "1.0.0"
+    },
+    {
+      "type": "plugin",
+      "id": "npa.event.broker",
+      "version": "1.0.0"
+    }
+  ],
+  "extends": [
+    {
+      "point": "npa.log.provider",
+      "id": "npa.runtime.props.logger",
+      "dir": "npa.runtime.props"
+    },
+    {
+      "point": "npa.core.service",
+      "id": "npa.runtime.props.service",
+      "service": "properties"
+    },
+    {
+      "point": "npa.runtime.property.provider",
+      "id": "npa.core.application",
+      "name": "npa.application.name",
+      "description": "ID for the currently running NPA Application",
+      "type": "string",
+      "value": "default",
+      "locked": false
+    }
+  ],
+  "provides": [
+    {
+      "id": "npa.runtime.property.provider"
+    }
+  ],
+  "npmDependencies": {
+    "moment": "^2.29.4"
+  }
+}

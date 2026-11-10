@@ -1,0 +1,38 @@
+{
+  "id": "npa.mail",
+  "name": "Mail service provider for NPA",
+  "version": "1.0.1",
+  "plugin": "plugin.js",
+  "requires": [
+    {
+      "type": "plugin",
+      "id": "npa.logging",
+      "version": "1.0.0"
+    },
+    {
+      "type": "plugin",
+      "id": "npa.core",
+      "version": "1.0.0"
+    }
+  ],
+  "extends": [
+    {
+      "point": "npa.log.provider",
+      "id": "npa.mail.logger",
+      "dir": "npa.mail"
+    },
+    {
+      "point": "npa.core.service",
+      "id": "npa.mail.service",
+      "service": "mail"
+    }
+  ],
+  "provides": [
+    {
+      "id": "npa.mail.provider"
+    }
+  ],
+  "npmDependencies": {
+    "nodemailer": "^6.9.12"
+  }
+}

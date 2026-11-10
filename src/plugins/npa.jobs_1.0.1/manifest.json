@@ -1,0 +1,58 @@
+{
+  "id": "npa.jobs",
+  "name": "Job API support plugin",
+  "version": "1.0.1",
+  "plugin": "plugin.js",
+  "requires": [
+    {
+      "type": "plugin",
+      "id": "npa.logging",
+      "version": "1.0.0"
+    },
+    {
+      "type": "plugin",
+      "id": "npa.core",
+      "version": "1.0.0"
+    },
+    {
+      "type": "plugin",
+      "id": "npa.runtime.props",
+      "version": "1.0.0"
+    }
+  ],
+  "extends": [
+    {
+      "point": "npa.log.provider",
+      "id": "npa.jobs.logger",
+      "dir": "npa.jobs"
+    },
+    {
+      "point": "npa.core.service",
+      "id": "npa.jobs.service",
+      "service": "jobs"
+    },
+    {
+      "point": "npa.runtime.property.provider",
+      "id": "npa.jobs.property.timeout",
+      "name": "job.check.loop.timeout",
+      "description": "Delay (ms) between two checks on the jobs list",
+      "type": "int",
+      "value": 30000,
+      "locked": false
+    },
+    {
+      "point": "npa.runtime.property.provider",
+      "id": "npa.jobs.property.expiration.timeout",
+      "name": "job.expiration.timeout",
+      "description": "Expiration delay (ms) before a job is considered defunct",
+      "type": "int",
+      "value": 60000,
+      "locked": false
+    }
+  ],
+  "provides": [],
+  "npmDependencies": {
+    "moment": "^2.29.4",
+    "uuid": "^9.0.1"
+  }
+}

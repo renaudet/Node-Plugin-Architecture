@@ -1,0 +1,21 @@
+{
+  "id": "npa.logging",
+  "name": "Logging provider",
+  "version": "1.0.2",
+  "plugin": "plugin.js",
+  "logging": {
+    "dir": "$LOG_DIR,./logs",
+    "level": "$LOG_LEVEL,info",
+    "maxSize": "$LOG_MAX_SIZE,5242880"
+  },
+  "requires": [],
+  "extends": [],
+  "provides": [
+    {
+      "id": "npa.log.provider"
+    }
+  ],
+  "npmDependencies": {
+    "moment": "^2.29.4"
+  }
+}
