@@ -1,0 +1,27 @@
+{
+  "id": "npa.crypto",
+  "name": "Cryptography service provider for NPA",
+  "version": "1.1.0",
+  "plugin": "plugin.js",
+  "crypto": {
+  	"key": "$NPA_CRYPTO_KEY"
+  },
+  "requires": [
+  	{"type": "plugin","id": "npa.logging","version": "1.0.0"},
+  	{"type": "plugin","id": "npa.core","version": "1.0.0"}
+  ],
+  "extends": [
+  	{
+  		"point": "npa.log.provider",
+  		"id": "npa.crypto.logger",
+  		"dir": "npa.crypto"
+  	},
+  	{
+  		"point": "npa.core.service",
+  		"id": "npa.crypto.service",
+  		"service": "cryptography"
+  	}
+  ],
+  "provides": [
+  ]
+}
